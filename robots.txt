@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wqpwzy.github.io/pdf-keyword-search/sitemap.xml
