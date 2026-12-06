@@ -1,234 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Keyword Search — search every PDF in a folder on Windows</title>
-<meta name="description" content="Search a keyword across every PDF in a folder at once, on Windows. Scanned PDFs are OCR'd on demand. Fully offline, no account, $19.90 one-time.">
-<link rel="canonical" href="https://wqpwzy.github.io/pdf-keyword-search/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PDF Keyword Search — Ctrl+F for an entire folder of PDFs">
-<meta property="og:description" content="Search a keyword across every PDF in a folder at once. Scanned files included. Offline, Windows, one-time price.">
-<meta property="og:url" content="https://wqpwzy.github.io/pdf-keyword-search/">
-<meta property="og:image" content="https://wqpwzy.github.io/pdf-keyword-search/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PDF Keyword Search — Ctrl+F for an entire folder of PDFs">
-<meta name="twitter:description" content="Search every PDF in a folder at once. Scans included. Offline, Windows, $19.90 once.">
-<meta name="twitter:image" content="https://wqpwzy.github.io/pdf-keyword-search/assets/og.png">
-<link rel="icon" href="assets/favicon.png">
+<title>BatchPDF — compress a folder of PDFs to 4 MB each (Windows, offline)</title>
+<meta name="description" content="BatchPDF is a Windows desktop app that compresses a whole folder of PDFs to the size email and portals accept. Page order verified, merge with bookmarks, split by ranges, 100% offline.">
 <style>
-:root{--bg:#071323;--bg2:#0b2136;--card:#0e2740;--line:#1e3b57;--text:#e8f1fb;--muted:#9db4cc;--accent:#38bdf8;--accent2:#fbbf24;--green:#34d399}
+:root{--bg:#0b1220;--panel:#141f36;--line:#24365a;--text:#e8f0fa;--muted:#9fb0c8;--accent:#2f80ed;--green:#7ed0a0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;background:rgba(7,19,35,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:26px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff}
-.brand img{width:30px;height:30px;border-radius:8px}
-.nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px}
-.nav .links a{color:var(--muted)}
-.nav .links a:hover{color:#fff;text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15.5px;border:1px solid transparent;transition:.15s}
-.btn-primary{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
-.btn-primary:hover{filter:brightness(1.08);text-decoration:none}
-.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
-.btn-ghost:hover{border-color:var(--accent);text-decoration:none}
-.hero{padding:84px 0 56px;background:radial-gradient(900px 420px at 70% -10%,rgba(56,189,248,.18),transparent 70%),linear-gradient(180deg,#071323,#0a1c2e)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.5px}
-.lead{font-size:18.5px;color:#c3d6e9;max-width:560px;margin:0 0 26px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.micro{margin-top:14px;font-size:13.5px;color:var(--muted)}
-.shot{border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid #2a4a68;width:100%;display:block}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.badge{font-size:12.5px;color:#bfe3f5;border:1px solid #24506b;background:rgba(56,189,248,.07);padding:5px 10px;border-radius:99px}
-section{padding:72px 0;border-top:1px solid #132a40}
-h2{font-size:31px;margin:0 0 12px;letter-spacing:-.3px}
-.sub{color:var(--muted);margin:0 0 34px;max-width:720px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:linear-gradient(180deg,var(--card),#0b2034);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 8px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
-.step{display:flex;gap:16px;align-items:flex-start}
-.num{flex:0 0 34px;height:34px;border-radius:50%;background:rgba(56,189,248,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.pricing{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
-.price-card{background:linear-gradient(160deg,#0e2b45,#0a1c2e);border:1px solid #2a5474;border-radius:16px;padding:30px}
-.price{font-size:46px;font-weight:700;letter-spacing:-1px;margin:6px 0 0}
-.price small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}
-ul.checks{list-style:none;padding:0;margin:18px 0 0}
-ul.checks li{position:relative;padding-left:26px;margin:9px 0;color:#cfe0ef;font-size:14.5px}
-ul.checks li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;background:#0b2034}
-.faq summary{cursor:pointer;font-weight:600;font-size:15.5px}
-.faq p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
-footer{padding:44px 0;border-top:1px solid #132a40;color:var(--muted);font-size:13.5px}
-footer .cols{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
-footer a{color:#b9d3e8}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gallery img{width:100%;border-radius:10px;border:1px solid #22415d;display:block}
-.note{font-size:13px;color:var(--muted)}
-@media(max-width:900px){.hero-grid,.pricing{grid-template-columns:1fr}.grid3,.gallery{grid-template-columns:1fr}.nav .links{display:none}.hero{padding-top:52px}}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#101c31);color:var(--text);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 20px 80px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+h1{font-size:44px;line-height:1.15;margin:0 0 12px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.badge{display:inline-block;font-size:13px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+section{margin-top:56px}
+h2{font-size:26px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-weight:600}
+td b{color:var(--green)}
+.faq p{color:var(--muted)}
+footer{margin-top:64px;color:var(--muted);font-size:14px}
+code{background:#0d1728;padding:2px 6px;border-radius:6px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}h1{font-size:34px}.grid{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"PDF Keyword Search","description":"Windows desktop app that searches a keyword across every PDF in a folder, including scanned PDFs via on-demand OCR. Offline, one-time price.","brand":{"@type":"Brand","name":"Eric Wang"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"19.90","availability":"https://schema.org/InStock","url":"https://wqpwzy.gumroad.com/l/pdf_keyword_search"}}
-</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work with scanned PDFs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scans have no text layer, so the fast search skips them and shows how many were skipped. Click a scan in the list and the app OCRs that one file with Windows' built-in OCR, then previews the matching page."}},{"@type":"Question","name":"Can I search an exact phrase?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put it in double quotes, for example \"termination for convenience\". Words without quotes are treated as AND."}},{"@type":"Question","name":"Does it upload my documents anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally. The only network call is the one-time license check with Gumroad."}},{"@type":"Question","name":"Does it search file names too?","acceptedAnswer":{"@type":"Answer","text":"No. It searches the body text of PDFs. A file named invoice-2026.pdf will not match the word invoice unless that word appears inside."}},{"@type":"Question","name":"Is it Windows only?","acceptedAnswer":{"@type":"Answer","text":"Yes, Windows 10 and 11 (64-bit). There is no Mac or Linux version."}},{"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No installer and no admin rights. Unzip the folder, run the app, activate once. You can move the folder to another PC later."}},{"@type":"Question","name":"What if it does not work for me?","acceptedAnswer":{"@type":"Answer","text":"Message me within 7 days of purchase and I will refund you, no questions asked."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Keyword Search","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"19.90","priceCurrency":"USD"},"url":"https://wqpwzy.github.io/pdf-keyword-search/"}</script>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#top"><img src="assets/favicon.png" alt="PDF Keyword Search icon">PDF Keyword Search</a>
-  <div class="links">
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-  </div>
-  <a class="btn btn-primary" href="https://wqpwzy.gumroad.com/l/pdf_keyword_search?utm_source=landing&utm_medium=website&utm_campaign=free">Download free</a>
-</div></header>
-
-<main id="top">
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <a href="https://www.producthunt.com/products/pdf-keyword-search?launch=pdf-keyword-search" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#ff6154;color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:14px">&#128994; Live on Product Hunt today — upvote</a>
-    <span class="eyebrow">Windows 10/11 · offline · free edition + Pro</span>
-    <h1>Ctrl+F for an entire folder of PDFs.</h1>
-    <p class="lead">Search a keyword across every PDF in a folder at once — including scanned files. Every match comes back as a file and page number, with the hit highlighted in a preview.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://wqpwzy.gumroad.com/l/pdf_keyword_search?utm_source=landing&utm_medium=website&utm_campaign=free">Download free</a>
-      <a class="btn btn-ghost" href="https://wqpwzy.gumroad.com/l/pdf-keyword-search-pro?utm_source=landing&utm_medium=website&utm_campaign=pro">Get Pro — $19.90</a>
-      <a class="btn btn-ghost" id="hero-demo-link" href="https://youtu.be/Q-Jn6SgbNHE" target="_blank" rel="noopener">Watch the demo</a>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">WINDOWS 10/11 · 100% OFFLINE</span>
+      <h1>Compress a folder of PDFs to 4 MB each.</h1>
+      <p class="sub">No browser tab to crash at 200 MB. No upload. BatchPDF drops a whole batch of scans to the size your email or portal actually accepts — and verifies every page did not move.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://wqpwzy.gumroad.com/l/batchpdf_pro">Buy Pro — $39 one-time</a>
+        <a class="btn btn-ghost" href="https://wqpwzy.gumroad.com/l/batchpdf">Download Free</a>
+      </div>
     </div>
-    <div class="micro">Free edition: folder text search, highlighted preview, no account. Pro adds scans, instant index and page export — one-time payment.<br><strong style="color:#fbbf24">Launch week: Pro 30% off with code LAUNCH30 (until Dec 11).</strong></div>
-    <div class="badges"><span class="badge">Text + scanned PDFs</span><span class="badge">Exact phrase search</span><span class="badge">No upload</span><span class="badge">Portable, no installer</span></div>
-  </div>
-  <div>
-    <img class="shot" src="assets/gallery-1-hero.png" alt="PDF Keyword Search main window">
-    <p class="note" style="margin-top:10px">The actual Windows app: one search, every PDF in the folder.</p>
-  </div>
-</div></div>
-
-<section id="features"><div class="wrap">
-  <h2>Built for people who live in PDFs</h2>
-  <p class="sub">Not a PDF reader. A search tool for the folder of documents you already have.</p>
-  <div class="grid3">
-    <div class="card"><h3>Whole-folder search</h3><p>Point it at a folder (subfolders optional). Every matching file is listed with the page number, not just the file name.</p></div>
-    <div class="card"><h3>Scanned PDFs, on demand</h3><p>Scans have no text layer. The fast pass skips them and shows the count; click one file to OCR it with Windows' built-in engine and preview the hit.</p></div>
-    <div class="card"><h3>Exact phrase</h3><p>Put words in double quotes to lock a phrase, for example "termination for convenience". Multiple words without quotes must all appear.</p></div>
-    <div class="card"><h3>Highlighted preview</h3><p>Click a result to see the page with every match boxed in red. Double-click to open the file in your reader.</p></div>
-    <div class="card"><h3>Fully offline</h3><p>No upload, no AI API, no account. Contracts, medical records and financial documents stay on your PC.</p></div>
-    <div class="card"><h3>Portable and fast</h3><p>A folder, not an installer. Double-click and the window opens in about two seconds; no console window.</p></div>
-  </div>
-</div></section>
-
-<section id="demo"><div class="wrap">
-  <h2>Watch it work</h2>
-  <p class="sub">A real 14-second screen recording: choose a folder, type a keyword, then click a result to see the matching page with the hit highlighted. No mockups.</p>
-  <img class="shot" loading="lazy" src="assets/demo.gif" alt="Animated demo of PDF Keyword Search">
-  <p class="note" style="margin-top:10px">Screen recording of the Windows app. Scanned PDFs are OCR'd one file at a time, only when you ask.</p>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="sub">Three steps, no setup.</p>
-  <div class="grid3">
-    <div class="card"><div class="step"><div class="num">1</div><div><h3>Choose a folder</h3><p>Any folder on your PC, including network drives. Subfolders are optional.</p></div></div></div>
-    <div class="card"><div class="step"><div class="num">2</div><div><h3>Type a keyword</h3><p>One word, several words, or an exact phrase in quotes.</p></div></div></div>
-    <div class="card"><div class="step"><div class="num">3</div><div><h3>Preview the hit</h3><p>Click a row to see the page highlighted, double-click to open it.</p></div></div></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Screenshots</h2>
-  <p class="sub">The actual Windows app, searching a real folder of contracts and reports.</p>
-  <div class="gallery">
-    <img src="assets/gallery-1-hero.png" alt="PDF Keyword Search main window">
-    <img loading="lazy" src="assets/gallery-2-results.png" alt="Search results with highlighted preview">
-    <img loading="lazy" src="assets/gallery-3-ocr.png" alt="Scanned PDF OCR result">
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Who it is for</h2>
-  <div class="grid2">
-    <div class="card"><h3>Legal and compliance</h3><p>Find a clause, a party name or a date across contracts, case files and policies.</p></div>
-    <div class="card"><h3>Accounting and audit</h3><p>Locate an invoice number or a cost line across folders of statements and receipts.</p></div>
-    <div class="card"><h3>Research and study</h3><p>Search a pile of papers, textbooks and reports for a term without opening each one.</p></div>
-    <div class="card"><h3>Admin and operations</h3><p>Search scanned archives, claim files and shared drives where documents arrive as images.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>When it is not the right tool</h2>
-  <p class="sub">Saving you a refund is better than a sale.</p>
-  <div class="grid2">
-    <div class="card"><h3>You are on macOS or Linux</h3><p>The app is Windows 10/11 only. There is no Mac or Linux build.</p></div>
-    <div class="card"><h3>You need the whole archive OCR'd permanently</h3><p>This app OCRs on demand. If you want a text layer written into every file, use ocrmypdf instead.</p></div>
-    <div class="card"><h3>You need to edit or sign PDFs</h3><p>It finds pages. It does not edit, redact, sign or convert.</p></div>
-    <div class="card"><h3>You need handwriting recognition</h3><p>Handwritten notes are where the Windows OCR engine is least reliable.</p></div>
-  </div>
-</div></section>
-
-<section id="pricing"><div class="wrap">
-  <h2>Pricing</h2>
-  <p class="sub">Start free. Upgrade only if you need scans, speed or exports.</p>
-  <div class="pricing">
-    <div class="card">
-      <div class="note">Free edition</div>
-      <div class="price">$0 <small>forever</small></div>
-      <ul class="checks">
-        <li>Folder-wide text PDF search</li>
-        <li>File + page results with highlighted preview</li>
-        <li>Exact phrase and AND search</li>
-        <li>No account, no upload</li>
-      </ul>
-      <div style="margin-top:22px"><a class="btn btn-ghost" style="width:100%" href="https://wqpwzy.gumroad.com/l/pdf_keyword_search?utm_source=landing&utm_medium=website&utm_campaign=free">Download free</a></div>
-      <p class="note" style="margin-top:10px">Optional payment on Gumroad. No license needed.</p>
-    </div>
-    <div class="price-card">
-      <div class="note">Pro edition</div>
-      <div class="price">$19.90 <small>one-time</small></div>
-      <ul class="checks">
-        <li>Everything in the free edition</li>
-        <li>Scanned PDFs via Windows OCR</li>
-        <li>Instant search on large folders (incremental index)</li>
-        <li>Export every matched page into one review PDF</li>
-        <li>License covers the seats purchased</li>
-      </ul>
-      <div style="margin-top:22px"><a class="btn btn-primary" style="width:100%" href="https://wqpwzy.gumroad.com/l/pdf-keyword-search-pro?utm_source=landing&utm_medium=website&utm_campaign=pro">Get Pro on Gumroad</a></div>
-      <p class="note" style="margin-top:10px">Secure checkout by Gumroad. License key delivered by email.<br><strong style="color:#fbbf24">Launch week: use code LAUNCH30 for 30% off (until Dec 11).</strong></p>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/dLyynddgc2o" title="BatchPDF demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
-</div></section>
 
-<section id="faq"><div class="wrap">
-  <h2>FAQ</h2>
-  <div class="faq" style="margin-top:24px">
-    <details><summary>Does it work with scanned PDFs?</summary><p>Yes. Scans have no text layer, so the fast search skips them and shows how many were skipped. Click a scan in the list and the app OCRs that one file with Windows' built-in OCR, then previews the matching page. It is slower per file, which is why it runs on demand.</p></details>
-    <details><summary>Can I search an exact phrase?</summary><p>Yes. Put it in double quotes, for example "termination for convenience". Words without quotes are treated as AND.</p></details>
-    <details><summary>Does it upload my documents anywhere?</summary><p>No. Everything runs locally. The only network call is the one-time license check with Gumroad.</p></details>
-    <details><summary>Does it search file names too?</summary><p>No. It searches the body text of PDFs. A file named invoice-2026.pdf will not match the word invoice unless that word appears inside.</p></details>
-    <details><summary>Windows only?</summary><p>Yes, Windows 10 and 11 (64-bit). There is no Mac or Linux version.</p></details>
-    <details><summary>Do I need to install anything?</summary><p>No installer and no admin rights. Unzip the folder, run the app, activate once. You can move the folder to another PC later.</p></details>
-    <details><summary>What if it does not work for me?</summary><p>Message me within 7 days of purchase and I will refund you, no questions asked.</p></details>
-  </div>
-</div></section>
-</main>
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Target-size compression</h3><p>Pick 4 MB (email), 10 MB (portal), or any number. Images are downsampled only as much as needed, and every pass is checked.</p></div>
+      <div class="card"><h3>Page order verified</h3><p>Text pages by their first 200 characters, scans by an image fingerprint. If anything moved, the output is deleted and your original stays untouched.</p></div>
+      <div class="card"><h3>Merge &amp; split</h3><p>Combine contracts with one bookmark per file, or split a 300-page manual by ranges. Every part is verified page by page.</p></div>
+      <div class="card"><h3>Built for 200 MB scans</h3><p>Streams from disk and queues 40+ files. Browser tools die when the tab runs out of memory; BatchPDF does not.</p></div>
+      <div class="card"><h3>Manifest for every batch</h3><p>A JSON/CSV record of source, output, size before/after, pages and verification result.</p></div>
+      <div class="card"><h3>No account, no telemetry</h3><p>Unzip and run. Nothing leaves your computer. Contracts and medical records stay on your disk.</p></div>
+    </div>
+  </section>
 
-<footer><div class="wrap">
-  <div class="cols">
-    <strong style="color:#e8f1fb">PDF Keyword Search</strong>
-    <a href="https://wqpwzy.gumroad.com/l/pdf_keyword_search">Gumroad</a>
-    <a href="https://youtu.be/Q-Jn6SgbNHE">Free edition video</a> · <a href="https://youtu.be/agF550ddDdg">Pro edition video</a>
-    <a href="https://www.producthunt.com/products/pdf-keyword-search">Product Hunt</a>
-    <a href="https://dev.to/wqpwzy/how-to-search-text-across-hundreds-of-pdfs-on-windows-including-scanned-ones-2lii">Tutorial</a>
-    <a href="https://www.indiehackers.com/product/pdf-keyword-search">Indie Hackers</a>
-    <span style="margin-left:auto">Made by Eric Wang, a solo developer.</span>
-  </div>
-  <p class="note" style="margin-top:14px">Windows is a trademark of Microsoft Corporation. This site is not affiliated with Microsoft or Adobe.</p>
-</div></footer>
+  <section>
+    <h2>Free vs Pro</h2>
+    <table>
+      <tr><th>Feature</th><th>Free</th><th>Pro — $39</th></tr>
+      <tr><td>Compress to a target size</td><td>Up to 5 files per batch</td><td><b>Unlimited</b></td></tr>
+      <tr><td>Merge with bookmarks</td><td>No bookmarks</td><td><b>Bookmarks + verification</b></td></tr>
+      <tr><td>Page-order report</td><td>—</td><td><b>Yes</b></td></tr>
+      <tr><td>Explorer right-click menu</td><td>—</td><td><b>Yes</b></td></tr>
+      <tr><td>License</td><td>Not needed</td><td>5 machines, offline after first check</td></tr>
+    </table>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="https://wqpwzy.gumroad.com/l/batchpdf_pro">Buy BatchPDF Pro — $39</a></p>
+  </section>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+    <p><strong>Does it upload my files?</strong> No. BatchPDF runs entirely on your PC. There is no server, no account, no telemetry.</p>
+    <p><strong>What if a PDF cannot reach the target size?</strong> You get the smallest result it can produce, marked “Too big”, with the reason. Your original is never modified.</p>
+    <p><strong>Can it handle scanned PDFs?</strong> Yes — scanned pages are compared with an image fingerprint, so a shuffle is caught even without a text layer.</p>
+    <p><strong>Requirements?</strong> Windows 10/11 (64-bit). Unzip and run; no installer, no admin rights.</p>
+  </section>
+
+  <footer>
+    BatchPDF by Eric Wang · <a href="https://wqpwzy.gumroad.com/l/batchpdf" style="color:#9fb0c8">Free edition</a> · <a href="https://wqpwzy.gumroad.com/l/batchpdf_pro" style="color:#9fb0c8">Pro</a> · support: wqpwzy@gmail.com
+  </footer>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BatchPDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"39","priceCurrency":"USD"},"description":"Batch-compress PDFs to a target size, verify page order, merge with bookmarks and split by ranges, fully offline."}
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "693442111c2b4949965e3248d394a9d5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
